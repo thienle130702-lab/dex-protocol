@@ -12,3 +12,8 @@ remappings = [
 
 [fmt]
 line_length = 130
+
+[invariant]
+runs = 256
+depth = 500
+fail_on_revert = true

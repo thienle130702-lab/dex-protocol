@@ -152,4 +152,16 @@ contract testStakingReward is Test {
         vm.prank(alice);
         stakingReward.claimReward();
     }
+
+    // fuzz test
+
+    function testFuzzWithdraw(uint256 amount) public {
+        amount = bound(amount, 1, 1000);
+
+        vm.prank(alice);
+        stakingReward.withdraw(amount);
+
+        assertEq(stakingReward.stakedAmount(alice), 1000 - amount);
+        assertEq(stakeToken.balanceOf(alice), 10000 - 1000 + amount);
+    }
 }
